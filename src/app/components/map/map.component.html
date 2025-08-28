@@ -1,0 +1,86 @@
+<!-- src/app/components/map/map.component.html -->
+<div class="map-container">
+  <!-- Mapa Principal -->
+  <div class="map-section">
+    <google-map
+      [center]="center"
+      [zoom]="zoom"
+      [options]="mapOptions"
+      width="100%"
+      height="600px">
+      
+      <!-- Marcadores -->
+      <map-marker
+        *ngFor="let marker of markers"
+        [position]="marker.position"
+        [title]="marker.title"
+        [options]="marker.options"
+        (mapClick)="onMarkerClick(marker)">
+      </map-marker>
+    </google-map>
+  </div>
+
+  <!-- Lista de Ciudades -->
+  <div class="cities-section">
+    <h2 class="cities-title">
+      <mat-icon>location_city</mat-icon>
+      Ciudades del Mundo
+    </h2>
+    
+    <div class="cities-grid">
+      <mat-card 
+        *ngFor="let city of cities" 
+        class="city-card"
+        (click)="openCityModal(city)">
+        
+        <mat-card-header>
+          <mat-card-title>{{ city.name }}</mat-card-title>
+          <mat-card-subtitle>{{ city.country }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="weather-info" *ngIf="getCityWeather(city.name); else loadingWeather">
+            <div class="weather-main">
+              <img 
+                [src]="'https://openweathermap.org/img/wn/' + getCityWeather(city.name)!.icon + '@2x.png'"
+                [alt]="getCityWeather(city.name)!.description"
+                class="weather-icon">
+              <div class="temperature">
+                {{ getCityWeather(city.name)!.temperature }}°C
+              </div>
+            </div>
+            <div class="weather-description">
+              {{ getCityWeather(city.name)!.description }}
+            </div>
+          </div>
+
+          <ng-template #loadingWeather>
+            <div class="weather-loading" *ngIf="isLoadingWeather(city.name)">
+              <mat-spinner diameter="24"></mat-spinner>
+              <span>Cargando clima...</span>
+            </div>
+            <div class="weather-info" *ngIf="!isLoadingWeather(city.name)">
+              <div class="weather-main">
+                <mat-icon class="weather-icon-fallback">cloud</mat-icon>
+                <div class="temperature">--°C</div>
+              </div>
+              <div class="weather-description">No disponible</div>
+            </div>
+          </ng-template>
+
+          <div class="coordinates">
+            <mat-icon class="location-icon">place</mat-icon>
+            {{ city.coordinates.lat.toFixed(4) }}, {{ city.coordinates.lng.toFixed(4) }}
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+          <button mat-button color="primary">
+            <mat-icon>info</mat-icon>
+            Ver Detalles
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

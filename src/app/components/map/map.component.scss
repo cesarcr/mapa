@@ -1,0 +1,207 @@
+/* src/app/components/map/map.component.scss */
+.map-container {
+  padding: 0;
+  max-width: 100%;
+}
+
+.map-section {
+  position: relative;
+  margin-bottom: 2rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  
+  google-map {
+    border-radius: 12px;
+  }
+}
+
+.cities-section {
+  padding: 0 1rem;
+}
+
+.cities-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 1.5rem;
+  
+  mat-icon {
+    color: #3f51b5;
+    font-size: 1.8rem;
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}
+
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.city-card {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    
+    .temperature {
+      color: #3f51b5;
+    }
+  }
+  
+  mat-card-header {
+    padding-bottom: 0;
+    
+    mat-card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    
+    mat-card-subtitle {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.weather-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  
+  .weather-icon {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+  
+  .weather-icon-fallback {
+    width: 50px;
+    height: 50px;
+    font-size: 2.5rem;
+    color: #bdc3c7;
+  }
+  
+  .temperature {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #2c3e50;
+    transition: color 0.3s ease;
+  }
+}
+
+.weather-description {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  text-transform: capitalize;
+  margin-left: 3.75rem;
+}
+
+.weather-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.coordinates {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #95a5a6;
+  margin-top: 0.5rem;
+  
+  .location-icon {
+    font-size: 1rem;
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+mat-card-actions {
+  padding-top: 0;
+  
+  button {
+    font-weight: 500;
+    
+    mat-icon {
+      margin-right: 0.25rem;
+      font-size: 1.2rem;
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cities-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .city-card {
+    mat-card-header mat-card-title {
+      font-size: 1.1rem;
+    }
+    
+    .weather-main .temperature {
+      font-size: 1.6rem;
+    }
+  }
+  
+  .cities-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  
+  .map-section {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cities-section {
+    padding: 0 0.5rem;
+  }
+  
+  .weather-main {
+    gap: 0.5rem;
+    
+    .weather-icon {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .temperature {
+      font-size: 1.4rem;
+    }
+  }
+  
+  .weather-description {
+    margin-left: 3rem;
+    font-size: 0.85rem;
+  }
+}

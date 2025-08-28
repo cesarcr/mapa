@@ -1,0 +1,183 @@
+<!-- src/app/components/city-modal/city-modal.component.html -->
+<div class="modal-container">
+  <!-- Header -->
+  <div mat-dialog-title class="modal-header">
+    <div class="header-content">
+      <img *ngIf="countryInfo && countryInfo.flag" [src]="countryInfo.flag">
+      <div class="header-text">
+        <h1>{{ city.name }}</h1>
+        <h2>{{ city.country }}</h2>
+      </div>
+    </div>
+    <button mat-icon-button (click)="onClose()" class="close-button">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Content -->
+  <div mat-dialog-content class="modal-content">
+    
+    <!-- Información General -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>info</mat-icon>
+        <mat-card-title>Información General</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-grid">
+          <div class="info-item">
+            <mat-icon>place</mat-icon>
+            <div>
+              <span class="label">Coordenadas</span>
+              <span class="value">{{ city.coordinates.lat.toFixed(4) }}, {{ city.coordinates.lng.toFixed(4) }}</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <mat-icon>schedule</mat-icon>
+            <div>
+              <span class="label">Hora Local</span>
+              <span class="value">{{ currentTime || 'Cargando...' }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Clima -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>cloud</mat-icon>
+        <mat-card-title>Clima Actual</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="weather && !loadingWeather" class="weather-content">
+          <div class="weather-main">
+            <img 
+              [src]="'https://openweathermap.org/img/wn/' + weather.icon + '@2x.png'"
+              [alt]="weather.description"
+              class="weather-icon">
+            <div class="weather-temp">
+              <span class="temperature">{{ weather.temperature }}°C</span>
+              <span class="description">{{ weather.description }}</span>
+            </div>
+          </div>
+          
+          <div class="weather-details">
+            <div class="weather-item">
+              <mat-icon>thermostat</mat-icon>
+              <span class="label">Sensación térmica</span>
+              <span class="value">{{ weather.feelsLike }}°C</span>
+            </div>
+            <div class="weather-item">
+              <mat-icon>water_drop</mat-icon>
+              <span class="label">Humedad</span>
+              <span class="value">{{ weather.humidity }}%</span>
+            </div>
+            <div class="weather-item">
+              <mat-icon>air</mat-icon>
+              <span class="label">Viento</span>
+              <span class="value">{{ weather.windSpeed }} m/s</span>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngIf="loadingWeather" class="loading-content">
+          <mat-spinner diameter="32"></mat-spinner>
+          <span>Cargando información del clima...</span>
+        </div>
+
+        <div *ngIf="!weather && !loadingWeather" class="no-data">
+          <mat-icon>cloud_off</mat-icon>
+          <span>Información del clima no disponible</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Información del País -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>flag</mat-icon>
+        <mat-card-title>Información del País</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="countryInfo && !loadingCountry">
+          <div class="country-grid">
+            <div class="country-item">
+              <mat-icon>groups</mat-icon>
+              <div>
+                <span class="label">Población</span>
+                <span class="value">{{ formatPopulation(countryInfo.population) }} habitantes</span>
+              </div>
+            </div>
+            <div class="country-item">
+              <mat-icon>payments</mat-icon>
+              <div>
+                <span class="label">Moneda</span>
+                <span class="value">{{ countryInfo.currency }}</span>
+              </div>
+            </div>
+            <div class="country-item">
+              <mat-icon>language</mat-icon>
+              <div>
+                <span class="label">Idiomas</span>
+                <span class="value">{{ countryInfo.languages.join(', ') }}</span>
+              </div>
+            </div>
+            <div class="country-item">
+              <mat-icon>location_city</mat-icon>
+              <div>
+                <span class="label">Capital</span>
+                <span class="value">{{ countryInfo.capital }}</span>
+              </div>
+            </div>
+            <div class="country-item">
+              <mat-icon>public</mat-icon>
+              <div>
+                <span class="label">Región</span>
+                <span class="value">{{ countryInfo.region }} - {{ countryInfo.subregion }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngIf="loadingCountry" class="loading-content">
+          <mat-spinner diameter="32"></mat-spinner>
+          <span>Cargando información del país...</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Datos Curiosos -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>lightbulb</mat-icon>
+        <mat-card-title>Datos Curiosos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="fun-facts">
+          <mat-chip-listbox>
+            <mat-chip-option *ngFor="let fact of city.funFacts; let i = index" 
+                           class="fact-chip"
+                           [disabled]="true">
+              <mat-icon>{{ i === 0 ? 'star' : i === 1 ? 'emoji_objects' : 'interesting' }}</mat-icon>
+              {{ fact }}
+            </mat-chip-option>
+          </mat-chip-listbox>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+
+  <!-- Actions -->
+  <div mat-dialog-actions class="modal-actions">
+    <button mat-button (click)="onClose()">
+      <mat-icon>close</mat-icon>
+      Cerrar
+    </button>
+    <button mat-raised-button color="primary" (click)="openInGoogleMaps()">
+      <mat-icon>map</mat-icon>
+      Ver en Google Maps
+    </button>
+  </div>
+</div>
